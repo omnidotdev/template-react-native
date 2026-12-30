@@ -20,5 +20,8 @@ permissions:
 
 jobs:
   release:
+    # Runs in projects scaffolded from this template, not in the template repo
+    # itself: the template has no version of its own to release
+    if: ${{ !github.event.repository.is_template }}
     uses: omnidotdev/.github/.github/workflows/release.yml@master
     secrets: inherit
